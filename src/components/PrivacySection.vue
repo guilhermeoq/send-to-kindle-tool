@@ -1,63 +1,82 @@
 <template>
-  <section class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-transparent via-slate-100/50 dark:via-slate-900/30 to-transparent">
+  <section id="privacy" class="border-t border-border/60 bg-muted/20 py-16 sm:py-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-8 sm:p-12 shadow-xl shadow-slate-200/40 dark:shadow-none text-center">
-        <!-- Shield badge -->
-        <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-6 shadow-sm">
-          <ShieldCheck class="w-8 h-8" />
+      <Card class="overflow-hidden">
+        <!-- Header Area -->
+        <div class="relative px-6 py-10 sm:px-12 sm:py-12 text-center">
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-40 w-[420px] rounded-full bg-primary/10 blur-[80px]"
+          />
+
+          <div class="relative">
+            <div class="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-lg border border-blue-500/25 bg-blue-500/10 text-blue-600 dark:text-blue-400">
+              <ShieldCheck class="h-5 w-5" />
+            </div>
+
+            <div class="mb-3 flex justify-center">
+              <Badge variant="success">
+                {{ t('privacy.badge') }}
+              </Badge>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3">
+              {{ t('privacy.title') }}
+            </h2>
+
+            <p class="max-w-2xl mx-auto text-sm sm:text-base text-muted-foreground leading-relaxed">
+              {{ t('privacy.desc') }}
+            </p>
+          </div>
         </div>
 
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold mb-3">
-          {{ t('privacy.badge') }}
-        </div>
-
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
-          {{ t('privacy.title') }}
-        </h2>
-
-        <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-10">
-          {{ t('privacy.desc') }}
-        </p>
-
-        <!-- 3 Feature badges -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
-          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
-            <Lock class="w-5 h-5 text-emerald-500 mb-2" />
-            <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">
-              {{ t('privacy.card1Title') }}
-            </h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
+        <!-- 3-Column Split Feature Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border border-t border-border bg-background/40">
+          <div class="p-6">
+            <div class="flex items-center gap-2.5 mb-2">
+              <Lock class="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+              <h3 class="text-sm font-semibold text-foreground">
+                {{ t('privacy.card1Title') }}
+              </h3>
+            </div>
+            <p class="text-xs text-muted-foreground leading-relaxed">
               {{ t('privacy.card1Desc') }}
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
-            <Zap class="w-5 h-5 text-amber-500 mb-2" />
-            <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">
-              {{ t('privacy.card2Title') }}
-            </h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
+          <div class="p-6">
+            <div class="flex items-center gap-2.5 mb-2">
+              <Zap class="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+              <h3 class="text-sm font-semibold text-foreground">
+                {{ t('privacy.card2Title') }}
+              </h3>
+            </div>
+            <p class="text-xs text-muted-foreground leading-relaxed">
               {{ t('privacy.card2Desc') }}
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
-            <Github class="w-5 h-5 text-brand-500 mb-2" />
-            <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">
-              {{ t('privacy.card3Title') }}
-            </h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
+          <div class="p-6">
+            <div class="flex items-center gap-2.5 mb-2">
+              <Github class="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+              <h3 class="text-sm font-semibold text-foreground">
+                {{ t('privacy.card3Title') }}
+              </h3>
+            </div>
+            <p class="text-xs text-muted-foreground leading-relaxed">
               {{ t('privacy.card3Desc') }}
             </p>
           </div>
         </div>
-      </div>
+      </Card>
     </div>
   </section>
 </template>
 
 <script setup>
 import { ShieldCheck, Lock, Zap, Github } from 'lucide-vue-next'
+import Card from '@/components/ui/Card.vue'
+import Badge from '@/components/ui/Badge.vue'
 import { useI18n } from '@/composables/useI18n'
 
 const { t } = useI18n()

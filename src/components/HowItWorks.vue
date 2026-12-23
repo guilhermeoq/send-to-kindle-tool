@@ -1,60 +1,40 @@
 <template>
-  <section class="py-16 sm:py-20 border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs font-semibold mb-3">
+  <section id="how-it-works" class="border-t border-border/60 bg-muted/20 py-16 sm:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <Badge variant="info" class="mb-3">
           {{ t('howItWorks.badge') }}
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
+        </Badge>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3">
           {{ t('howItWorks.title') }}
         </h2>
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        <p class="text-sm sm:text-base text-muted-foreground">
           {{ t('howItWorks.subtitle') }}
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        <!-- Step 1 -->
-        <div class="relative rounded-2xl bg-white dark:bg-slate-900 p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-lg mb-6">
-            <UploadCloud class="w-6 h-6" />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <Card
+          v-for="step in steps"
+          :key="step.num"
+          class="p-6 transition-colors hover:border-blue-500/40"
+        >
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-secondary/70 text-blue-600 dark:text-blue-400">
+              <component :is="step.icon" class="h-4 w-4" />
+            </div>
+            <span class="font-mono text-xs text-muted-foreground">
+              {{ t('howItWorks.stepPrefix') }} {{ step.num }}
+            </span>
           </div>
-          <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-1">Passo 01</span>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
-            {{ t('howItWorks.step1Title') }}
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            {{ t('howItWorks.step1Desc') }}
-          </p>
-        </div>
 
-        <!-- Step 2 -->
-        <div class="relative rounded-2xl bg-white dark:bg-slate-900 p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-lg mb-6">
-            <Cpu class="w-6 h-6" />
-          </div>
-          <span class="text-xs font-bold text-brand-500 uppercase tracking-widest block mb-1">Passo 02</span>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
-            {{ t('howItWorks.step2Title') }}
+          <h3 class="text-base font-semibold tracking-tight text-foreground mb-2">
+            {{ t(step.titleKey) }}
           </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            {{ t('howItWorks.step2Desc') }}
+          <p class="text-sm text-muted-foreground leading-relaxed">
+            {{ t(step.descKey) }}
           </p>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="relative rounded-2xl bg-white dark:bg-slate-900 p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-lg mb-6">
-            <Send class="w-6 h-6" />
-          </div>
-          <span class="text-xs font-bold text-emerald-500 uppercase tracking-widest block mb-1">Passo 03</span>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
-            {{ t('howItWorks.step3Title') }}
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            {{ t('howItWorks.step3Desc') }}
-          </p>
-        </div>
+        </Card>
       </div>
     </div>
   </section>
@@ -62,7 +42,30 @@
 
 <script setup>
 import { UploadCloud, Cpu, Send } from 'lucide-vue-next'
+import Card from '@/components/ui/Card.vue'
+import Badge from '@/components/ui/Badge.vue'
 import { useI18n } from '@/composables/useI18n'
 
 const { t } = useI18n()
+
+const steps = [
+  {
+    num: '01',
+    icon: UploadCloud,
+    titleKey: 'howItWorks.step1Title',
+    descKey: 'howItWorks.step1Desc'
+  },
+  {
+    num: '02',
+    icon: Cpu,
+    titleKey: 'howItWorks.step2Title',
+    descKey: 'howItWorks.step2Desc'
+  },
+  {
+    num: '03',
+    icon: Send,
+    titleKey: 'howItWorks.step3Title',
+    descKey: 'howItWorks.step3Desc'
+  }
+]
 </script>

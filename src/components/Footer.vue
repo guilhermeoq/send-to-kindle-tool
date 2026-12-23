@@ -1,49 +1,58 @@
 <template>
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-12 transition-colors">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-100 dark:border-slate-800/60 text-center md:text-left">
-        <!-- Brand / Description -->
-        <div>
-          <div class="flex items-center justify-center md:justify-start gap-2 mb-2">
-            <span class="font-bold text-slate-900 dark:text-white">Send to Kindle Fixer</span>
-            <span class="text-xs text-brand-500 font-semibold">• v2.0</span>
+  <footer class="border-t border-border/60 bg-background py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-border/60 text-center sm:text-left">
+        <!-- Brand & Stack -->
+        <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-2">
+            <div class="flex h-6 w-6 items-center justify-center rounded bg-primary text-primary-foreground">
+              <BookOpen class="h-3.5 w-3.5" />
+            </div>
+            <span class="text-sm font-semibold tracking-tight text-foreground">
+              {{ t('nav.brand') }}
+            </span>
+            <span class="font-mono text-xs text-muted-foreground">v2.0</span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400">
+          <span class="hidden sm:inline text-border">•</span>
+          <p class="text-xs text-muted-foreground">
             {{ t('footer.madeWith') }}
           </p>
         </div>
 
-        <!-- Links -->
-        <div class="flex items-center gap-4 text-xs font-medium text-slate-600 dark:text-slate-300">
+        <!-- External Links -->
+        <div class="flex items-center gap-4 text-xs font-medium text-muted-foreground">
           <a
             href="https://www.amazon.com/sendtokindle"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-brand-500 transition-colors"
+            class="inline-flex items-center gap-1 hover:text-foreground transition-colors"
           >
-            {{ t('footer.amazonLink') }}
+            <span>{{ t('footer.amazonLink') }}</span>
+            <ArrowUpRight class="h-3 w-3" />
           </a>
-          <span class="text-slate-300 dark:text-slate-700">•</span>
+          <span class="text-border">•</span>
           <a
             href="https://github.com/guilhermeoq/send-to-kindle-tool"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-brand-500 transition-colors"
+            class="inline-flex items-center gap-1 hover:text-foreground transition-colors"
           >
-            {{ t('footer.githubLink') }}
+            <span>{{ t('footer.githubLink') }}</span>
+            <ArrowUpRight class="h-3 w-3" />
           </a>
         </div>
       </div>
 
-      <!-- Legal disclaimer -->
-      <div class="pt-6 text-center text-[11px] text-slate-400 dark:text-slate-500 max-w-2xl mx-auto leading-relaxed">
+      <!-- Disclaimer -->
+      <p class="pt-6 text-center text-xs text-muted-foreground/80 max-w-2xl mx-auto leading-relaxed">
         {{ t('footer.disclaimer') }}
-      </div>
+      </p>
     </div>
   </footer>
 </template>
 
 <script setup>
+import { BookOpen, ArrowUpRight } from 'lucide-vue-next'
 import { useI18n } from '@/composables/useI18n'
 
 const { t } = useI18n()

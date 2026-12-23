@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR" class="dark scroll-smooth">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Send to Kindle Fixer — Reparador de EPUB para Kindle</title>
-  
+
   <meta name="description" content="Corrija facilmente problemas de codificação UTF-8, caracteres estranhos (â€œ) e links quebrados em arquivos EPUB para leitura no Amazon Kindle. 100% no navegador.">
   <meta name="keywords" content="send to kindle, epub, amazon kindle, fix epub, epub encoding, utf-8, mojibake, epub fixer">
   <meta name="author" content="Guilherme Queiroz">
-  <meta name="theme-color" content="#f59e0b">
+  <meta name="theme-color" content="#020817">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
@@ -32,13 +32,27 @@
   <link rel="manifest" href="/images/site.webmanifest">
   <link rel="shortcut icon" href="/favicon.ico">
 
-  <!-- Preconnect Fonts -->
+  <!-- Preconnect Fonts: Geist & Geist Mono (shadcn/ui signature typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('s2k_theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+<body class="bg-background text-foreground min-h-screen antialiased">
   <div id="app"></div>
   <script type="module" src="/src/main.js"></script>
 </body>

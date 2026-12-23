@@ -1,25 +1,32 @@
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 
-const isDark = ref(false)
+const isDark = ref(true)
 
 export function useTheme() {
   const initTheme = () => {
     const savedTheme = localStorage.getItem('s2k_theme')
-    if (savedTheme) {
-      isDark.value = savedTheme === 'dark'
+    if (savedTheme === 'light') {
+      isDark.value = false
     } else {
-      isDark.value = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      // Default to the dark blue theme
+      isDark.value = true
     }
     applyTheme()
   }
 
   const applyTheme = () => {
+    const root = document.documentElement
     if (isDark.value) {
-      document.documentElement.classList.add('dark')
+      root.classList.add('dark')
       localStorage.setItem('s2k_theme', 'dark')
     } else {
-      document.documentElement.classList.remove('dark')
+      root.classList.remove('dark')
       localStorage.setItem('s2k_theme', 'light')
+    }
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]')
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark.value ? '#020817' : '#f8fafc')
     }
   }
 

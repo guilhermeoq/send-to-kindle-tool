@@ -51,6 +51,7 @@ const messages = {
       sysError:
         "Ocorreu uma falha ao ler ou reconstruir este EPUB. O arquivo pode estar corrompido ou protegido por DRM.",
       downloadSingle: "Baixar EPUB",
+      removeFile: "Remover arquivo",
       showDetails: "Ver correções detalhadas",
       hideDetails: "Ocultar detalhes",
       recheckTip:
@@ -58,6 +59,7 @@ const messages = {
     },
     langModal: {
       title: "Idioma do E-book Necessário",
+      close: "Fechar",
       desc: 'O arquivo "{filename}" não possui tag de idioma definida ou o idioma atual ({lang}) não é suportado pelo Kindle. Escolha o idioma correto:',
       commonLangs: "Idiomas sugeridos:",
       customLabel:
@@ -79,13 +81,14 @@ const messages = {
       title: "Como funciona?",
       subtitle:
         "Três etapas rápidas para ter seus livros lendo perfeitamente no Kindle",
-      step1Title: "1. Selecione seus EPUBs",
+      stepPrefix: "Passo",
+      step1Title: "Selecione seus EPUBs",
       step1Desc:
         "Arraste um ou mais arquivos .epub para a área de upload. O app aceita arquivos individuais ou lotes.",
-      step2Title: "2. Reparo Automático",
+      step2Title: "Reparo Automático",
       step2Desc:
         "Nosso algoritmo insere cabeçalhos UTF-8, remove âncoras inválidas de body, limpa tags órfãs e valida o idioma.",
-      step3Title: "3. Envie para o Kindle",
+      step3Title: "Envie para o Kindle",
       step3Desc:
         "Baixe os arquivos corrigidos e envie direto pelo serviço oficial da Amazon (web, app ou e-mail).",
     },
@@ -106,6 +109,7 @@ const messages = {
       issue4Title: 'Tags de Imagens Órfãs sem "src"',
       issue4Desc:
         "Tags <img> vazias ou corrompidas no código HTML original causam travamentos na conversão. Nós as removemos com segurança.",
+      issue4After: "[tag removida com segurança]",
     },
     privacy: {
       badge: "Privacidade Total",
@@ -182,6 +186,7 @@ const messages = {
       sysError:
         "An error occurred while reading or rebuilding this EPUB. The file might be corrupted or DRM-protected.",
       downloadSingle: "Download EPUB",
+      removeFile: "Remove file",
       showDetails: "Show detailed fixes",
       hideDetails: "Hide details",
       recheckTip:
@@ -189,6 +194,7 @@ const messages = {
     },
     langModal: {
       title: "Book Language Required",
+      close: "Close",
       desc: 'The file "{filename}" lacks a valid language tag or the current language ({lang}) is not supported by Kindle. Please pick a supported language:',
       commonLangs: "Suggested languages:",
       customLabel: "Or enter RFC 5646 code (e.g. en, pt, es, fr):",
@@ -209,13 +215,14 @@ const messages = {
       title: "How does it work?",
       subtitle:
         "Three simple steps to read your favorite books smoothly on Kindle",
-      step1Title: "1. Select your EPUBs",
+      stepPrefix: "Step",
+      step1Title: "Select your EPUBs",
       step1Desc:
         "Drag and drop one or multiple .epub files with font or encoding issues into the upload zone.",
-      step2Title: "2. Instant Automatic Repair",
+      step2Title: "Instant Automatic Repair",
       step2Desc:
         "Our engine adds missing UTF-8 headers, repairs body ID anchors, cleans orphan tags, and validates metadata.",
-      step3Title: "3. Send to your Kindle",
+      step3Title: "Send to your Kindle",
       step3Desc:
         "Download your repaired books and deliver them via Amazon Send to Kindle (web page, app, or email).",
     },
@@ -236,6 +243,7 @@ const messages = {
       issue4Title: 'Orphan Image Tags without "src"',
       issue4Desc:
         "Corrupted or empty <img> tags in the original source code cause parser failures. We cleanly remove them without altering valid content.",
+      issue4After: "[tag safely removed]",
     },
     privacy: {
       badge: "Total Privacy",

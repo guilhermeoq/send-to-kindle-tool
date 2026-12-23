@@ -1,78 +1,110 @@
 <template>
-  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md transition-colors duration-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+  <header class="sticky top-0 z-40 w-full border-b border-border/60 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
       <!-- Brand -->
-      <a href="#" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg p-1">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform duration-200">
-          <BookOpen class="w-5 h-5" />
+      <a
+        href="#"
+        class="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
+        <div class="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-sm">
+          <BookOpen class="h-4 w-4" />
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-slate-900 dark:text-white tracking-tight leading-tight text-base sm:text-lg">
-              Send to Kindle <span class="text-brand-500">Fixer</span>
-            </span>
-            <span class="text-[10px] font-semibold uppercase tracking-wider bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 px-1.5 py-0.5 rounded-full">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold tracking-tight text-sm text-foreground">
+            {{ t('nav.brand') }}
+          </span>
+          <span class="hidden sm:inline-flex">
+            <Badge variant="secondary" size="sm" class="font-mono">
               v2.0
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-            {{ t('nav.tagline') }}
-          </p>
+            </Badge>
+          </span>
         </div>
       </a>
 
+      <!-- Center anchor navigation (desktop) -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-muted-foreground">
+        <a href="#how-it-works" class="transition-colors hover:text-foreground">
+          {{ t('howItWorks.title') }}
+        </a>
+        <a href="#fixes" class="transition-colors hover:text-foreground">
+          {{ t('fixes.badge') }}
+        </a>
+        <a href="#privacy" class="transition-colors hover:text-foreground">
+          {{ t('privacy.badge') }}
+        </a>
+        <a href="#faq" class="transition-colors hover:text-foreground">
+          {{ t('faq.badge') }}
+        </a>
+      </nav>
+
       <!-- Right actions -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Send to Kindle official link -->
-        <a
+      <div class="flex items-center gap-1.5">
+        <Button
+          as="a"
           href="https://www.amazon.com/sendtokindle"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 px-3 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
+          variant="ghost"
+          size="sm"
+          class="!hidden lg:!inline-flex text-muted-foreground hover:text-foreground"
         >
-          <ExternalLink class="w-3.5 h-3.5" />
-          {{ t('nav.sendToKindle') }}
-        </a>
+          <span>Send to Kindle</span>
+          <ArrowUpRight class="h-3.5 w-3.5" />
+        </Button>
 
-        <!-- Language toggle button -->
-        <button
+        <div class="hidden lg:flex items-center h-4 mx-1">
+          <Separator orientation="vertical" />
+        </div>
+
+        <!-- Language toggle -->
+        <Button
+          variant="outline"
+          size="sm"
           @click="toggleLang"
           :title="t('nav.switchLang')"
-          class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors"
+          class="font-mono"
         >
-          <Languages class="w-4 h-4 text-brand-500" />
+          <Languages class="h-3.5 w-3.5 text-blue-500 dark:text-blue-400" />
           <span>{{ currentLang.toUpperCase() }}</span>
-        </button>
+        </Button>
 
-        <!-- Dark / Light theme toggle -->
-        <button
+        <!-- Theme toggle -->
+        <Button
+          variant="ghost"
+          size="icon-sm"
           @click="toggleTheme"
           :title="t('nav.toggleTheme')"
-          class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors"
           aria-label="Toggle theme"
+          class="text-muted-foreground hover:text-foreground"
         >
-          <Sun v-if="isDark" class="w-4 h-4 text-amber-400" />
-          <Moon v-else class="w-4 h-4 text-slate-600" />
-        </button>
+          <Sun v-if="isDark" class="h-4 w-4" />
+          <Moon v-else class="h-4 w-4" />
+        </Button>
 
-        <!-- GitHub button -->
-        <a
+        <!-- GitHub repository -->
+        <Button
+          as="a"
           href="https://github.com/guilhermeoq/send-to-kindle-tool"
           target="_blank"
           rel="noopener noreferrer"
-          class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors"
+          variant="ghost"
+          size="icon-sm"
           title="GitHub Repository"
           aria-label="GitHub Repository"
+          class="text-muted-foreground hover:text-foreground"
         >
-          <Github class="w-4 h-4" />
-        </a>
+          <Github class="h-4 w-4" />
+        </Button>
       </div>
     </div>
   </header>
 </template>
 
 <script setup>
-import { BookOpen, ExternalLink, Languages, Sun, Moon, Github } from 'lucide-vue-next'
+import { BookOpen, ArrowUpRight, Languages, Sun, Moon, Github } from 'lucide-vue-next'
+import Button from '@/components/ui/Button.vue'
+import Badge from '@/components/ui/Badge.vue'
+import Separator from '@/components/ui/Separator.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useTheme } from '@/composables/useTheme'
 

@@ -1,131 +1,113 @@
 <template>
   <div
     :class="[
-      'rounded-2xl border p-5 transition-all duration-200 shadow-sm',
+      'rounded-lg border p-4 transition-colors',
       fileItem.status === 'error'
-        ? 'border-rose-300/80 dark:border-rose-900/60 bg-rose-50/50 dark:bg-rose-950/20'
-        : fileItem.status === 'processing'
-        ? 'border-amber-300/80 dark:border-amber-900/60 bg-amber-50/30 dark:bg-amber-950/10'
-        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
+        ? 'border-destructive/40 bg-destructive/5'
+        : 'border-border bg-background/60 hover:bg-accent/25'
     ]"
   >
-    <!-- Top Row: Icon, Filename & Meta, Status Badge, Actions -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="flex items-start sm:items-center gap-3.5 min-w-0">
-        <!-- Status Icon -->
+    <!-- Top Row -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+      <div class="flex items-start sm:items-center gap-3 min-w-0">
+        <!-- Status Icon Box -->
         <div
           :class="[
-            'w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-sm',
+            'flex h-9 w-9 shrink-0 items-center justify-center rounded-md border',
             fileItem.status === 'fixed'
-              ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400'
+              ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-500'
               : fileItem.status === 'repacked'
-              ? 'bg-blue-100 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400'
+              ? 'border-blue-500/25 bg-blue-500/10 text-blue-500 dark:text-blue-400'
               : fileItem.status === 'processing'
-              ? 'bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400'
-              : 'bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400'
+              ? 'border-amber-500/25 bg-amber-500/10 text-amber-500'
+              : 'border-destructive/30 bg-destructive/10 text-red-500 dark:text-red-400'
           ]"
         >
-          <Loader2 v-if="fileItem.status === 'processing'" class="w-5 h-5 animate-spin" />
-          <CheckCircle2 v-else-if="fileItem.status === 'fixed'" class="w-5 h-5" />
-          <FileCheck2 v-else-if="fileItem.status === 'repacked'" class="w-5 h-5" />
-          <AlertTriangle v-else class="w-5 h-5" />
+          <Loader2 v-if="fileItem.status === 'processing'" class="h-4 w-4 animate-spin" />
+          <CheckCircle2 v-else-if="fileItem.status === 'fixed'" class="h-4 w-4" />
+          <FileCheck2 v-else-if="fileItem.status === 'repacked'" class="h-4 w-4" />
+          <AlertTriangle v-else class="h-4 w-4" />
         </div>
 
-        <!-- Name & Details -->
+        <!-- Name & Metadata -->
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2">
-            <h4 class="font-semibold text-slate-900 dark:text-white truncate text-base leading-tight">
-              {{ fileItem.name }}
-            </h4>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-500 dark:text-slate-400">
-            <span>{{ formatSize(fileItem.size) }}</span>
-            <span>•</span>
-            <span
-              :class="[
-                'font-medium',
-                fileItem.status === 'fixed'
-                  ? 'text-emerald-600 dark:text-emerald-400'
-                  : fileItem.status === 'repacked'
-                  ? 'text-blue-600 dark:text-blue-400'
-                  : fileItem.status === 'processing'
-                  ? 'text-amber-600 dark:text-amber-400'
-                  : 'text-rose-600 dark:text-rose-400'
-              ]"
-            >
-              {{ statusLabel }}
+          <h4 class="text-sm font-medium text-foreground truncate leading-snug">
+            {{ fileItem.name }}
+          </h4>
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <span class="font-mono text-xs text-muted-foreground">
+              {{ formatSize(fileItem.size) }}
             </span>
-            <template v-if="fileItem.problems && fileItem.problems.length > 0">
-              <span>•</span>
-              <span class="text-slate-600 dark:text-slate-300 font-medium">
-                {{ fileItem.problems.length }} {{ t('process.fixesApplied') }}
-              </span>
-            </template>
+            <Badge :variant="statusBadgeVariant" size="sm">
+              {{ statusLabel }}
+            </Badge>
+            <span
+              v-if="fileItem.problems && fileItem.problems.length > 0"
+              class="text-xs text-muted-foreground"
+            >
+              {{ fileItem.problems.length }} {{ t('process.fixesApplied') }}
+            </span>
           </div>
         </div>
       </div>
 
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
-        <!-- Download Single File -->
-        <button
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
+        <Button
           v-if="fileItem.blob"
+          size="sm"
           @click="emit('download', fileItem)"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm hover:shadow transition-all active:scale-95"
         >
-          <Download class="w-3.5 h-3.5" />
+          <Download class="h-3.5 w-3.5" />
           <span>{{ t('process.downloadSingle') }}</span>
-        </button>
+        </Button>
 
-        <!-- Toggle Details button if has problems -->
-        <button
+        <Button
           v-if="fileItem.problems && fileItem.problems.length > 0"
+          variant="outline"
+          size="icon-sm"
           @click="showDetails = !showDetails"
-          type="button"
-          :class="[
-            'p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition-colors',
-            showDetails ? 'bg-slate-100 dark:bg-slate-800' : ''
-          ]"
+          :aria-expanded="showDetails"
           :title="showDetails ? t('process.hideDetails') : t('process.showDetails')"
         >
-          <ChevronUp v-if="showDetails" class="w-4 h-4" />
-          <ChevronDown v-else class="w-4 h-4" />
-        </button>
+          <ChevronUp v-if="showDetails" class="h-4 w-4" />
+          <ChevronDown v-else class="h-4 w-4" />
+        </Button>
 
-        <!-- Remove file button -->
-        <button
+        <Button
+          variant="ghost"
+          size="icon-sm"
           @click="emit('remove', fileItem.id)"
-          type="button"
-          class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
-          title="Remover"
+          :title="t('process.removeFile')"
+          :aria-label="t('process.removeFile')"
+          class="text-muted-foreground hover:text-red-500 hover:bg-destructive/10"
         >
-          <Trash2 class="w-4 h-4" />
-        </button>
+          <Trash2 class="h-4 w-4" />
+        </Button>
       </div>
     </div>
 
-    <!-- Expandable Details Section -->
+    <!-- Expandable Fixes Log -->
     <div
       v-if="showDetails && fileItem.problems && fileItem.problems.length > 0"
-      class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs space-y-2"
+      class="mt-3.5 pt-3.5 border-t border-border space-y-1.5"
     >
       <div
         v-for="(prob, idx) in fileItem.problems"
         :key="idx"
-        class="flex items-start gap-2.5 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300"
+        class="flex items-start gap-2 rounded-md border border-border/60 bg-muted/50 px-3 py-2 text-xs text-muted-foreground"
       >
-        <Check class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-        <span>{{ currentLang === 'pt' ? prob.summary : prob.summaryEn }}</span>
+        <Check class="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" />
+        <span class="leading-relaxed">{{ currentLang === 'pt' ? prob.summary : prob.summaryEn }}</span>
       </div>
     </div>
 
-    <!-- Error message display if any -->
+    <!-- Error Alert -->
     <div
       v-else-if="fileItem.status === 'error'"
-      class="mt-3 pt-3 border-t border-rose-200 dark:border-rose-900/60 text-xs text-rose-600 dark:text-rose-400 flex items-center gap-2"
+      class="mt-3 pt-3 border-t border-destructive/30 text-xs text-red-600 dark:text-red-400 flex items-center gap-2"
     >
-      <AlertTriangle class="w-4 h-4 shrink-0" />
+      <AlertTriangle class="h-3.5 w-3.5 shrink-0" />
       <span>{{ fileItem.errorMsg || t('process.sysError') }}</span>
     </div>
   </div>
@@ -144,6 +126,8 @@ import {
   Trash2,
   Check
 } from 'lucide-vue-next'
+import Button from '@/components/ui/Button.vue'
+import Badge from '@/components/ui/Badge.vue'
 import { useI18n } from '@/composables/useI18n'
 
 const props = defineProps({
@@ -157,6 +141,21 @@ const emit = defineEmits(['download', 'remove'])
 const { t, currentLang } = useI18n()
 
 const showDetails = ref(false)
+
+const statusBadgeVariant = computed(() => {
+  switch (props.fileItem.status) {
+    case 'fixed':
+      return 'success'
+    case 'repacked':
+      return 'info'
+    case 'processing':
+      return 'warning'
+    case 'error':
+      return 'destructive'
+    default:
+      return 'secondary'
+  }
+})
 
 const statusLabel = computed(() => {
   switch (props.fileItem.status) {
