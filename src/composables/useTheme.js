@@ -1,16 +1,11 @@
 import { ref } from 'vue'
 
-const isDark = ref(true)
+const isDark = ref(false)
 
 export function useTheme() {
   const initTheme = () => {
-    const savedTheme = localStorage.getItem('s2k_theme')
-    if (savedTheme === 'light') {
-      isDark.value = false
-    } else {
-      // Default to the dark blue theme
-      isDark.value = true
-    }
+    const savedTheme = localStorage.getItem('s2k_reading_theme')
+    isDark.value = savedTheme === 'dark'
     applyTheme()
   }
 
@@ -18,15 +13,15 @@ export function useTheme() {
     const root = document.documentElement
     if (isDark.value) {
       root.classList.add('dark')
-      localStorage.setItem('s2k_theme', 'dark')
+      localStorage.setItem('s2k_reading_theme', 'dark')
     } else {
       root.classList.remove('dark')
-      localStorage.setItem('s2k_theme', 'light')
+      localStorage.setItem('s2k_reading_theme', 'light')
     }
 
     const themeMeta = document.querySelector('meta[name="theme-color"]')
     if (themeMeta) {
-      themeMeta.setAttribute('content', isDark.value ? '#020817' : '#f8fafc')
+      themeMeta.setAttribute('content', isDark.value ? '#191614' : '#F6F2EB')
     }
   }
 

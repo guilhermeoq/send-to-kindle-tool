@@ -56,7 +56,7 @@ export class EPUBBook {
       this.fixedProblems.push({
         type: 'encoding',
         count,
-        summary: `Adicionada declaração de codificação UTF-8 em ${count} arquivo(s)`,
+        summary: `Declaração UTF-8 adicionada em ${count} arquivo(s)`,
         summaryEn: `Added UTF-8 encoding header to ${count} file(s)`
       })
     }
@@ -96,7 +96,7 @@ export class EPUBBook {
       this.fixedProblems.push({
         type: 'body-id',
         count: linkFixCount,
-        summary: `Removidas ${linkFixCount} referências a âncoras no body (#id) que quebram o Kindle`,
+        summary: `${linkFixCount} link(s) de âncora no body (#id) corrigido(s)`,
         summaryEn: `Removed ${linkFixCount} body-anchor links (#id) that break Kindle conversion`
       })
     }
@@ -163,7 +163,7 @@ export class EPUBBook {
           this.fixedProblems.push({
             type: 'language',
             count: 1,
-            summary: `Inserida metatag de idioma definida para "${language}"`,
+            summary: `Metadado de idioma adicionado como "${language}"`,
             summaryEn: `Inserted missing language metadata tag set to "${language}"`
           })
         }
@@ -173,7 +173,7 @@ export class EPUBBook {
         this.fixedProblems.push({
           type: 'language',
           count: 1,
-          summary: `Atualizado idioma de "${originalLanguage || 'indefinido'}" para "${language}"`,
+          summary: `Idioma atualizado de "${originalLanguage || 'indefinido'}" para "${language}"`,
           summaryEn: `Updated document language from "${originalLanguage || 'undefined'}" to "${language}"`
         })
       }
@@ -212,7 +212,7 @@ export class EPUBBook {
       this.fixedProblems.push({
         type: 'stray-img',
         count: strayCount,
-        summary: `Removidas ${strayCount} tags <img> vazias sem atributo "src"`,
+        summary: `${strayCount} tag(s) <img> sem atributo "src" removida(s)`,
         summaryEn: `Removed ${strayCount} empty <img> tags missing "src" attribute`
       })
     }

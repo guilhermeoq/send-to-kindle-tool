@@ -10,58 +10,47 @@ export default {
       center: true,
       padding: '1.5rem',
       screens: {
-        '2xl': '1400px',
+        '2xl': '1200px',
       },
     },
     extend: {
       colors: {
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
+        paper: 'hsl(var(--paper))',
+        surface: 'hsl(var(--surface))',
+        linen: 'hsl(var(--linen))',
+        ink: {
+          DEFAULT: 'hsl(var(--ink))',
+          muted: 'hsl(var(--ink-muted))',
+          subtle: 'hsl(var(--ink-subtle))',
         },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
+        rule: 'hsl(var(--rule))',
+        bookmark: {
+          DEFAULT: 'hsl(var(--bookmark))',
+          foreground: 'hsl(var(--bookmark-foreground))',
         },
-        destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
+        library: {
+          DEFAULT: 'hsl(var(--library))',
+          foreground: 'hsl(var(--library-foreground))',
         },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
+        crimson: {
+          DEFAULT: 'hsl(var(--crimson))',
+          foreground: 'hsl(var(--crimson-foreground))',
         },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
-        },
-        popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
-        },
-        card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
-        },
-      },
-      borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        // Semantic aliases kept clean for utility consistency
+        border: 'hsl(var(--rule))',
+        input: 'hsl(var(--rule))',
+        ring: 'hsl(var(--bookmark))',
+        background: 'hsl(var(--paper))',
+        foreground: 'hsl(var(--ink))',
       },
       fontFamily: {
-        sans: ['Geist', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['Geist Mono', 'JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       keyframes: {
-        'dialog-in': {
-          '0%': { opacity: '0', transform: 'scale(0.96) translateY(4px)' },
-          '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+        'sheet-in': {
+          '0%': { opacity: '0', transform: 'translateY(6px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         'fade-in': {
           '0%': { opacity: '0' },
@@ -69,8 +58,8 @@ export default {
         },
       },
       animation: {
-        'dialog-in': 'dialog-in 0.16s cubic-bezier(0.16, 1, 0.3, 1)',
-        'fade-in': 'fade-in 0.16s ease-out',
+        'sheet-in': 'sheet-in 0.2s cubic-bezier(0.22, 1, 0.36, 1)',
+        'fade-in': 'fade-in 0.18s ease-out',
       },
     },
   },

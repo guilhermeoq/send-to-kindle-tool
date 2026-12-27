@@ -2,7 +2,7 @@
   <div
     role="separator"
     :aria-orientation="orientation"
-    :class="orientation === 'vertical' ? 'h-full w-[1px] bg-border shrink-0' : 'h-[1px] w-full bg-border shrink-0'"
+    :class="orientation === 'vertical' ? 'h-full w-[1px] bg-rule shrink-0' : 'h-[1px] w-full bg-rule shrink-0'"
   />
 </template>
 

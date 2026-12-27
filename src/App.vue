@@ -1,28 +1,28 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-background text-foreground">
-    <!-- Navbar -->
+  <div class="min-h-screen flex flex-col bg-paper text-ink">
+    <!-- Running Folio Masthead -->
     <Navbar />
 
-    <!-- Main Content -->
+    <!-- Main Editorial Content -->
     <main class="flex-1">
-      <!-- Hero & Drag-and-Drop Uploader -->
+      <!-- Open-Book Spread Hero & Bindery Dropzone -->
       <HeroDropzone @files-selected="handleFilesSelected" />
 
-      <!-- Active Processing & Results Workspace -->
-      <section v-if="fileList.length > 0" class="pb-16 max-w-4xl mx-auto px-4 sm:px-6">
-        <Card class="overflow-hidden">
-          <!-- Card Header -->
-          <div class="px-5 py-4 sm:px-6 sm:py-5 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- Active Bindery Inspection Ledger -->
+      <section v-if="fileList.length > 0" class="pb-16 max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="rounded-[3px] border border-rule bg-surface overflow-hidden">
+          <!-- Ledger Header -->
+          <div class="px-5 py-4 sm:px-6 border-b border-rule bg-linen/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div class="flex items-center gap-2.5">
-                <h3 class="text-base font-semibold tracking-tight text-foreground">
+                <h3 class="text-lg font-semibold tracking-[-0.015em] text-ink">
                   {{ t('process.title') }}
                 </h3>
-                <Badge variant="secondary" size="sm" class="font-mono">
+                <Badge variant="secondary" size="sm">
                   {{ fileList.length }}
                 </Badge>
               </div>
-              <p class="text-xs text-muted-foreground mt-1">
+              <p class="text-xs text-ink-muted mt-0.5">
                 {{ isProcessingAny ? t('process.processingAll') : t('process.doneAll') }}
               </p>
             </div>
@@ -31,6 +31,7 @@
             <div class="flex items-center gap-2">
               <Button
                 v-if="completedCount > 1"
+                variant="library"
                 size="sm"
                 @click="downloadAllZip"
                 :disabled="isZipping || isProcessingAny"
@@ -51,17 +52,13 @@
             </div>
           </div>
 
-          <!-- Progress Bar -->
-          <div v-if="isProcessingAny" class="px-5 pt-4 sm:px-6">
-            <div class="flex items-center justify-between text-xs text-muted-foreground mb-1.5 font-mono">
-              <span>{{ t('process.processingAll') }}</span>
-              <span>{{ progressPercent }}%</span>
-            </div>
+          <!-- Slim Linear Progress Rule -->
+          <div v-if="isProcessingAny" class="border-b border-rule">
             <Progress :value="progressPercent" />
           </div>
 
-          <!-- File Cards List -->
-          <div class="p-4 sm:p-6 space-y-2.5">
+          <!-- Ruled Book Entries List -->
+          <div class="divide-y divide-rule">
             <FileCard
               v-for="item in fileList"
               :key="item.id"
@@ -71,33 +68,30 @@
             />
           </div>
 
-          <!-- Card Footer Reminder -->
-          <div class="px-5 py-3.5 sm:px-6 border-t border-border bg-muted/40 flex flex-wrap items-center justify-center gap-1.5 text-xs text-muted-foreground">
+          <!-- Ledger Footer Tip -->
+          <div class="px-5 py-3 sm:px-6 border-t border-rule bg-linen/35 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
             <span>{{ t('process.recheckTip') }}</span>
             <a
               href="https://www.amazon.com/sendtokindle"
               target="_blank"
               rel="noopener noreferrer"
-              class="font-medium text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+              class="font-medium text-bookmark hover:underline inline-flex items-center gap-1"
             >
               <span>amazon.com/sendtokindle</span>
-              <ExternalLink class="h-3 w-3" />
+              <ArrowUpRight class="h-3.5 w-3.5" />
             </a>
           </div>
-        </Card>
+        </div>
       </section>
 
-      <!-- Landing Page Sections -->
-      <HowItWorks />
+      <!-- Diagnostics & Repair Reference -->
       <IssuesFixedSection />
-      <PrivacySection />
-      <FaqSection />
     </main>
 
-    <!-- Footer -->
+    <!-- Book Colophon Footer -->
     <Footer />
 
-    <!-- Language Selector Dialog -->
+    <!-- Archival Language Dialog -->
     <LanguageModal
       :is-open="languageModalState.isOpen"
       :modal-data="languageModalState.data"
@@ -109,19 +103,15 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import confetti from 'canvas-confetti'
-import { Archive, RotateCcw, Loader2, ExternalLink } from 'lucide-vue-next'
+import { Archive, RotateCcw, Loader2, ArrowUpRight } from 'lucide-vue-next'
 
 import Navbar from '@/components/Navbar.vue'
 import HeroDropzone from '@/components/HeroDropzone.vue'
 import FileCard from '@/components/FileCard.vue'
-import HowItWorks from '@/components/HowItWorks.vue'
 import IssuesFixedSection from '@/components/IssuesFixedSection.vue'
-import PrivacySection from '@/components/PrivacySection.vue'
-import FaqSection from '@/components/FaqSection.vue'
 import Footer from '@/components/Footer.vue'
 import LanguageModal from '@/components/LanguageModal.vue'
 
-import Card from '@/components/ui/Card.vue'
 import Button from '@/components/ui/Button.vue'
 import Badge from '@/components/ui/Badge.vue'
 import Progress from '@/components/ui/Progress.vue'
@@ -163,10 +153,10 @@ const progressPercent = computed(() => {
 const triggerSuccessConfetti = () => {
   try {
     confetti({
-      particleCount: 45,
-      spread: 55,
+      particleCount: 40,
+      spread: 50,
       origin: { y: 0.8 },
-      colors: ['#2563eb', '#3b82f6', '#60a5fa', '#10b981']
+      colors: ['#9B361D', '#2F5F4E', '#C49A45', '#635B54']
     })
   } catch (e) {
     // Graceful fallback if confetti blocked

@@ -1,105 +1,134 @@
 <template>
-  <section class="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-20">
-    <!-- Subtle architectural grid + deep blue radial spotlight -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,#000_65%,transparent_100%)]"
-    />
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[340px] w-[680px] rounded-full bg-primary/15 blur-[110px]"
-    />
+  <section class="pt-8 pb-14 sm:pt-12 sm:pb-20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Folio: Editorial Title Page & Proofreader's Specimen -->
+        <div class="lg:col-span-7">
+          <!-- Editorial Kicker with Fine Rule -->
+          <div class="flex items-center gap-3 mb-5">
+            <span class="h-[1px] w-7 bg-bookmark shrink-0" aria-hidden="true" />
+            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
+              {{ t('hero.badge') }}
+            </span>
+          </div>
 
-    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
-      <!-- Top pill badge -->
-      <div class="mb-6 flex justify-center">
-        <div class="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur-sm">
-          <span class="h-1.5 w-1.5 rounded-full bg-blue-500" />
-          <span>{{ t('hero.badge') }}</span>
-        </div>
-      </div>
+          <!-- Display Headline -->
+          <h1 class="text-[32px] sm:text-[42px] lg:text-[46px] font-semibold tracking-[-0.03em] leading-[1.1] text-ink mb-5">
+            {{ t('hero.titlePrefix') }}
+            <span class="text-bookmark">{{ t('hero.titleHighlight') }}</span>
+            {{ t('hero.titleSuffix') }}
+          </h1>
 
-      <!-- Headline -->
-      <h1 class="mx-auto max-w-3xl text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.12] mb-5">
-        {{ t('hero.titlePrefix') }}
-        <span class="text-blue-600 dark:text-blue-400">{{ t('hero.titleHighlight') }}</span>
-        <br class="hidden sm:inline" />
-        {{ t('hero.titleSuffix') }}
-      </h1>
+          <!-- Preface Lead Copy -->
+          <p class="text-[15px] sm:text-base text-ink-muted leading-[1.7] max-w-[54ch] mb-8">
+            {{ t('hero.subtitle') }}
+          </p>
 
-      <!-- Subtitle -->
-      <p class="mx-auto max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed mb-10">
-        {{ t('hero.subtitle') }}
-      </p>
-
-      <!-- Shadcn/UI Framed Dropzone Card -->
-      <div class="mx-auto max-w-2xl rounded-xl border border-border bg-card/90 p-2 shadow-sm backdrop-blur-sm">
-        <div
-          role="button"
-          tabindex="0"
-          :aria-label="t('hero.selectFilesBtn')"
-          @dragenter.prevent="onDragEnter"
-          @dragover.prevent="onDragOver"
-          @dragleave.prevent="onDragLeave"
-          @drop.prevent="onDrop"
-          @click="triggerFilePicker"
-          @keydown.enter.prevent="triggerFilePicker"
-          @keydown.space.prevent="triggerFilePicker"
-          :class="[
-            'relative rounded-lg border border-dashed px-6 py-10 sm:px-10 sm:py-12 transition-all duration-200 cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card',
-            isDragging
-              ? 'border-primary bg-primary/10 ring-2 ring-primary/20'
-              : 'border-border bg-background/40 hover:border-primary/60 hover:bg-accent/30'
-          ]"
-        >
-          <input
-            ref="fileInputRef"
-            type="file"
-            accept=".epub"
-            multiple
-            class="hidden"
-            @change="onFileChange"
-          />
-
-          <div class="flex flex-col items-center">
-            <!-- Crisp Icon Container -->
-            <div
-              :class="[
-                'mb-4 flex h-12 w-12 items-center justify-center rounded-lg border transition-colors duration-200',
-                isDragging
-                  ? 'border-primary bg-primary text-primary-foreground shadow-sm'
-                  : 'border-border bg-secondary/70 text-blue-600 dark:text-blue-400'
-              ]"
-            >
-              <UploadCloud v-if="isDragging" class="h-6 w-6" />
-              <BookOpenCheck v-else class="h-6 w-6" />
+          <!-- Printed Book Page Specimen (Before / Repaired) -->
+          <div class="max-w-lg border border-rule bg-surface rounded-[3px] overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 border-b border-rule bg-linen/50 text-[11px] font-mono text-ink-subtle">
+              <span class="uppercase tracking-[0.1em]">{{ t('hero.specimenLabel') }}</span>
+              <span>XML · UTF-8</span>
             </div>
 
-            <!-- Drop Copy -->
-            <h2 class="text-base sm:text-lg font-semibold tracking-tight text-foreground mb-1.5">
-              {{ isDragging ? t('hero.dropActive') : t('hero.dropTitle') }}
-            </h2>
-            <p class="text-xs sm:text-sm text-muted-foreground mb-6">
-              {{ t('hero.dropSubtitle') }}
-            </p>
+            <div class="divide-y divide-rule/80">
+              <!-- Broken Mojibake Row -->
+              <div class="px-4 py-3 flex items-baseline gap-3">
+                <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-crimson w-16 shrink-0">
+                  {{ t('hero.specimenBefore') }}
+                </span>
+                <p class="font-mono text-xs text-ink-muted line-through decoration-crimson/70 leading-relaxed">
+                  {{ t('hero.specimenQuoteBroken') }}
+                </p>
+              </div>
 
-            <!-- Primary Shadcn Button -->
-            <Button size="default" class="pointer-events-none">
-              <FileUp class="h-4 w-4" />
-              <span>{{ t('hero.selectFilesBtn') }}</span>
-            </Button>
+              <!-- Crisp Repaired Book Row -->
+              <div class="px-4 py-3.5 flex items-baseline gap-3 bg-surface">
+                <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-library w-16 shrink-0">
+                  {{ t('hero.specimenAfter') }}
+                </span>
+                <p class="text-[15px] font-medium text-ink leading-snug">
+                  {{ t('hero.specimenQuoteFixed') }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-            <!-- Subtle capability metadata -->
-            <div class="mt-7 pt-5 border-t border-border/60 w-full flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
-              <span class="inline-flex items-center gap-1.5">
-                <Files class="h-3.5 w-3.5 text-blue-500 dark:text-blue-400" />
-                {{ t('hero.multipleHint') }}
-              </span>
-              <span class="hidden sm:inline text-border">•</span>
-              <span class="inline-flex items-center gap-1.5">
-                <ShieldCheck class="h-3.5 w-3.5 text-emerald-500" />
-                {{ t('hero.privacyBadge') }}
-              </span>
+        <!-- Right Folio: Bookbinder's Manuscript Dropzone -->
+        <div class="lg:col-span-5">
+          <div class="rounded-[3px] border border-rule bg-surface p-3 shadow-[0_1px_3px_rgba(31,27,24,0.05)]">
+            <!-- Ex-Libris Index Strip -->
+            <div class="flex items-center justify-between px-1.5 pb-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
+              <span>{{ t('hero.plateHeading') }}</span>
+              <span>.EPUB</span>
+            </div>
+
+            <!-- Interactive Manuscript Drop Tray -->
+            <div
+              role="button"
+              tabindex="0"
+              :aria-label="t('hero.selectFilesBtn')"
+              @dragenter.prevent="onDragEnter"
+              @dragover.prevent="onDragOver"
+              @dragleave.prevent="onDragLeave"
+              @drop.prevent="onDrop"
+              @click="triggerFilePicker"
+              @keydown.enter.prevent="triggerFilePicker"
+              @keydown.space.prevent="triggerFilePicker"
+              :class="[
+                'relative rounded-[2px] border border-dashed px-6 py-10 sm:py-12 text-center cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bookmark/60 focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
+                isDragging
+                  ? 'border-bookmark bg-bookmark/[0.06]'
+                  : 'border-rule bg-paper/70 hover:border-bookmark/70 hover:bg-paper'
+              ]"
+            >
+              <input
+                ref="fileInputRef"
+                type="file"
+                accept=".epub"
+                multiple
+                class="hidden"
+                @change="onFileChange"
+              />
+
+              <div class="flex flex-col items-center">
+                <div
+                  :class="[
+                    'mb-4 flex h-11 w-11 items-center justify-center rounded-[2px] border transition-colors',
+                    isDragging
+                      ? 'border-bookmark bg-bookmark text-bookmark-foreground'
+                      : 'border-rule bg-surface text-bookmark'
+                  ]"
+                >
+                  <Upload v-if="isDragging" class="h-5 w-5 stroke-[1.75]" />
+                  <BookMarked v-else class="h-5 w-5 stroke-[1.75]" />
+                </div>
+
+                <h2 class="text-lg font-semibold text-ink tracking-[-0.015em] mb-1">
+                  {{ isDragging ? t('hero.dropActive') : t('hero.dropTitle') }}
+                </h2>
+                <p class="text-xs text-ink-muted mb-6">
+                  {{ t('hero.dropSubtitle') }}
+                </p>
+
+                <Button variant="bookmark" size="default" class="pointer-events-none">
+                  <FileUp class="h-4 w-4 stroke-[1.75]" />
+                  <span>{{ t('hero.selectFilesBtn') }}</span>
+                </Button>
+              </div>
+            </div>
+
+            <!-- Quiet Footnotes -->
+            <div class="pt-3 px-1.5 space-y-1.5 text-[11px] text-ink-subtle">
+              <div class="flex items-center gap-2">
+                <Files class="h-3.5 w-3.5 text-ink-muted shrink-0 stroke-[1.75]" />
+                <span>{{ t('hero.multipleHint') }}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <Lock class="h-3.5 w-3.5 text-library shrink-0 stroke-[1.75]" />
+                <span>{{ t('hero.privacyBadge') }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -110,7 +139,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { BookOpenCheck, UploadCloud, FileUp, Files, ShieldCheck } from 'lucide-vue-next'
+import { BookMarked, Upload, FileUp, Files, Lock } from 'lucide-vue-next'
 import Button from '@/components/ui/Button.vue'
 import { useI18n } from '@/composables/useI18n'
 

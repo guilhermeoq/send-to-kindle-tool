@@ -3,75 +3,70 @@
 @tailwind utilities;
 
 @layer base {
+  /* Light Mode: Warm Archival Book Paper / Kindle Paperwhite Warm Light */
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 214.3 31.8% 91.4%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 214.3 31.8% 93%;
-    --muted-foreground: 215.4 16.3% 44%;
-    --accent: 214.3 31.8% 91.4%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 86%;
-    --input: 214.3 31.8% 86%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
+    --paper: 39 33% 95%;           /* #F6F2EB — uncoated warm book page */
+    --surface: 40 44% 98%;         /* #FCFBF7 — raised folio cotton sheet */
+    --linen: 37 26% 90%;           /* #ECE6DB — cloth/inset paper */
+    --ink: 24 12% 11%;             /* #1F1B18 — letterpress black-brown ink */
+    --ink-muted: 28 8% 36%;        /* #635B54 — warm reading graphite */
+    --ink-subtle: 30 7% 49%;       /* #857D75 — marginalia & colophon */
+    --rule: 36 20% 82%;            /* #DAD2C5 — fine book-rule hairline */
+    --bookmark: 14 68% 36%;        /* #9B361D — bookbinder's oxblood/terracotta */
+    --bookmark-foreground: 40 44% 98%;
+    --library: 158 34% 28%;        /* #2F5F4E — classic library cloth green */
+    --library-foreground: 40 44% 98%;
+    --crimson: 0 65% 42%;          /* #B02525 — proofreader's red ink */
+    --crimson-foreground: 40 44% 98%;
   }
 
+  /* Dark Mode: Late-Night Reading Lamp / Warm Matte E-Ink */
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 52% 7%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 60% 6.5%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 217.2 32.6% 14.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 13%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 72.2% 50.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 19%;
-    --ring: 217.2 91.2% 59.8%;
-    --radius: 0.5rem;
+    --paper: 28 11% 9%;            /* #191614 — matte warm dark e-ink */
+    --surface: 28 10% 12%;         /* #221E1B — dark reading table folio */
+    --linen: 28 10% 16%;           /* #2C2723 — inset slate-walnut */
+    --ink: 38 24% 91%;             /* #EDE8DF — warm cream reading ink */
+    --ink-muted: 34 10% 67%;       /* #B3ABA1 — secondary warm stone */
+    --ink-subtle: 32 8% 51%;       /* #8A8279 — marginalia ink */
+    --rule: 28 10% 22%;            /* #3D3731 — subtle dark hairline */
+    --bookmark: 17 70% 57%;        /* #DF7247 — warm copper-terracotta */
+    --bookmark-foreground: 28 11% 9%;
+    --library: 155 38% 52%;        /* #56B58F — readable sage green */
+    --library-foreground: 28 11% 9%;
+    --crimson: 4 70% 60%;          /* #E0584E — readable coral-red ink */
+    --crimson-foreground: 28 11% 9%;
   }
 
   * {
-    @apply border-border;
+    @apply border-rule;
   }
 
   html {
     scroll-behavior: smooth;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings: "kern" 1, "liga" 1;
   }
 
   body {
-    @apply bg-background text-foreground font-sans min-h-screen antialiased selection:bg-primary/25 selection:text-foreground;
+    @apply bg-paper text-ink font-sans min-h-screen antialiased selection:bg-bookmark/20 selection:text-ink;
   }
 }
 
-/* Subtle architectural grid for hero background */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Tactile book-paper subtle grain overlay (imperceptible noise, pure warmth) */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
 }
 
-/* Refined shadcn-style scrollbars */
+.dark .paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Editorial double hairline rule (classic printed book separator) */
+.book-double-rule {
+  border-top: 1px solid hsl(var(--rule));
+  box-shadow: inset 0 3px 0 0 hsl(var(--paper)), inset 0 4px 0 0 hsl(var(--rule) / 0.65);
+}
+
+/* Subtle custom scrollbars matching book paper */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -82,10 +77,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 9999px;
+  background: hsl(var(--rule));
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
+  background: hsl(var(--ink-subtle));
 }

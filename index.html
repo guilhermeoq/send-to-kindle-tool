@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth">
 
 <head>
   <meta charset="UTF-8">
@@ -9,7 +9,7 @@
   <meta name="description" content="Corrija facilmente problemas de codificação UTF-8, caracteres estranhos (â€œ) e links quebrados em arquivos EPUB para leitura no Amazon Kindle. 100% no navegador.">
   <meta name="keywords" content="send to kindle, epub, amazon kindle, fix epub, epub encoding, utf-8, mojibake, epub fixer">
   <meta name="author" content="Guilherme Queiroz">
-  <meta name="theme-color" content="#020817">
+  <meta name="theme-color" content="#F6F2EB">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
@@ -32,27 +32,27 @@
   <link rel="manifest" href="/images/site.webmanifest">
   <link rel="shortcut icon" href="/favicon.ico">
 
-  <!-- Preconnect Fonts: Geist & Geist Mono (shadcn/ui signature typography) -->
+  <!-- Clean Humanist Sans-Serif & Monospace Typography: IBM Plex Sans & Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Prevent flash of wrong theme -->
+  <!-- Prevent flash of wrong reading mode (defaults to Warm Paper) -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('s2k_theme');
-        if (saved === 'light') {
-          document.documentElement.classList.remove('dark');
-        } else {
+        var saved = localStorage.getItem('s2k_reading_theme');
+        if (saved === 'dark') {
           document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
         }
       } catch (e) {}
     })();
   </script>
 </head>
 
-<body class="bg-background text-foreground min-h-screen antialiased">
+<body class="bg-paper text-ink min-h-screen antialiased paper-grain">
   <div id="app"></div>
   <script type="module" src="/src/main.js"></script>
 </body>

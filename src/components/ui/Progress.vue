@@ -4,10 +4,10 @@
     :aria-valuenow="clampedValue"
     aria-valuemin="0"
     aria-valuemax="100"
-    class="relative h-2 w-full overflow-hidden rounded-full bg-secondary"
+    class="relative h-1 w-full overflow-hidden bg-linen"
   >
     <div
-      class="h-full w-full flex-1 bg-primary transition-all duration-300 ease-in-out"
+      class="h-full w-full flex-1 bg-bookmark transition-all duration-300 ease-out"
       :style="{ transform: `translateX(-${100 - clampedValue}%)` }"
     />
   </div>
